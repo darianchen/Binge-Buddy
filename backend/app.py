@@ -6,6 +6,7 @@ from flask_cors import CORS
 from sqlalchemy import text
 from schema import db
 from routes.users import users_bp
+from routes.watchlist_items import watchlist_items_bp
 
 load_dotenv()
 
@@ -16,6 +17,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
 CORS(app)
 db.init_app(app)
 app.register_blueprint(users_bp)
+app.register_blueprint(watchlist_items_bp)
 
 
 @app.get("/api/health")
