@@ -5,6 +5,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from sqlalchemy import text
 from schema import db
+from routes.users import users_bp
 
 load_dotenv()
 
@@ -14,6 +15,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
 )
 CORS(app)
 db.init_app(app)
+app.register_blueprint(users_bp)
 
 
 @app.get("/api/health")
